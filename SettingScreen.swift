@@ -188,6 +188,8 @@ struct SettingsScreen: View {
             Button("Clear", role: .destructive) {
                 store.entries.removeAll()
                 store.wellnessLogs.removeAll()
+                // Clear notification alert history so limit alerts fire fresh
+                UserDefaults.standard.removeObject(forKey: "fired_limit_alerts")
                 store.saveSettings()
             }
         } message: {

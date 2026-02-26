@@ -7,13 +7,19 @@ class CaffeineStore: ObservableObject {
     @Published var settings:     AppSettings     = AppSettings()
     @Published var wellnessLogs: [WellnessLog]   = []
 
-    private let entriesKey  = "caffeine_entries"
+    private let entriesKey      = "caffeine_entries"
+    private let hasLaunchedKey  = "has_launched_before"
     private let settingsKey = "caffeine_settings"
     private let wellnessKey = "wellness_logs"
 
     init() {
         load()
-        if entries.isEmpty { seedSampleData() }
+        // On first real launch, mark the app as launched.
+        // No sample data is seeded — the user starts with a clean slate
+        // and all their real entries persist correctly via UserDefaults.
+        if !UserDefaults.standard.bool(forKey: hasLaunchedKey) {
+            UserDefaults.standard.set(true, forKey: hasLaunchedKey)
+        }
     }
 
     // MARK: - Basic Today Properties
